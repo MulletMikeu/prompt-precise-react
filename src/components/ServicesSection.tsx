@@ -122,6 +122,10 @@ export default function ServicesSection() {
           <Link to="/tree-removal-cost-north-carolina" className="underline underline-offset-2" style={{ color: "var(--red-text)" }}>
             tree removal cost in Jacksonville
           </Link>
+          . If a storm put a tree on your house, see{' '}
+          <Link to="/does-insurance-cover-tree-removal-nc" className="underline underline-offset-2" style={{ color: "var(--red-text)" }}>
+            whether insurance covers tree removal
+          </Link>
           .
         </p>
 

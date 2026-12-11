@@ -26,6 +26,11 @@ const GUIDES = [
     desc: "Step-by-step guide on assessing storm damage, what's safe to DIY, and when to call a professional.",
   },
   {
+    title: "Does Homeowners Insurance Cover Tree Removal in NC?",
+    href: "/does-insurance-cover-tree-removal-nc",
+    desc: "When insurance pays to remove a tree in North Carolina, the $500 standard limit, named-storm deductibles, and two real itemized storm invoices.",
+  },
+  {
     title: "Do You Need a Permit to Remove a Tree in NC?",
     href: "/do-you-need-a-permit-to-remove-a-tree-nc",
     desc: "Permit rules for tree removal in North Carolina — what applies to Jacksonville homeowners and when to check with the city.",

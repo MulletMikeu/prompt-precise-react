@@ -165,10 +165,6 @@ A storm-damaged tree that is NOT on a structure is ordinary removal work and pri
           text: "Once the immediate hazard is off the house, the rest of storm work is cleanup, and we handle every phase of it:\n\n• Downed tree removal from homes, fences, driveways and vehicles\n• Full debris removal and haul-away\n• Broken limb and hanging branch clearing\n• Hazard tree assessment and removal\n• Driveway and road clearance\n• Debris and brush chipping\n• Insurance damage documentation support\n\nThe order is the same on every storm call: photograph the damage before anyone moves anything, stop active damage (the tree comes off the structure and the opening gets tarped), then clear and haul the debris, and itemize the invoice so each line maps to something an adjuster can approve. Residential and commercial properties — we handle both. Our crews are local — we're not dispatching from Raleigh or Charlotte."
         },
         {
-          heading: "Does homeowners insurance cover tree removal after a storm in North Carolina?",
-          text: "Generally yes when the tree has damaged a covered structure — the house, the garage, a fence or an outbuilding — and your deductible applies. When it has hit nothing, the North Carolina Department of Insurance describes the standard provision as paying up to $500 for any one loss. The mechanics of both are below.\n\nWe keep all of it on this page so there is one accurate version rather than four half-versions scattered across the site. We are a tree company, not your insurer — none of this is advice about your specific policy, and your declarations page beats anything written here.\n\nWHEN A TREE DAMAGES A COVERED STRUCTURE. This is the case people mean when they ask. A homeowners policy generally responds when a tree hits the house, the garage, a fence or an outbuilding, and the work to get the tree off the structure and repair it is the covered part. Your deductible applies.\n\nWHEN A TREE FALLS AND HITS NOTHING. This is the answer that surprises people, so it is worth being blunt: a tree lying in your yard having damaged nothing is usually your problem, not the insurer's. The North Carolina Department of Insurance puts the standard limit plainly — the policy “will pay reasonable expense, up to $500 for any one loss, for the removal of trees from your premises provided that the tree has damaged a structure or blocked the driveway.” Note both halves of that condition. Damaged a structure, OR blocked the driveway. A healthy tree that came down across the back lawn in a thunderstorm and hit nothing typically meets neither.\n\nSo the $500 figure is not the cleanup budget for a big tree, and a mature hardwood on the ground is several times that in hauling alone. Check your own declarations page — some carriers write more than the standard, and a few write less.\n\nLIGHTNING IS USUALLY DIFFERENT. Lightning is typically a named peril on a homeowners policy in its own right, which is why a lightning-struck tree is often treated differently from one the wind pushed over. If lightning is what took your tree, say so explicitly when you open the claim rather than filing it as storm damage generally.\n\nDO NOT WAIT FOR THE ADJUSTER TO STOP ACTIVE DAMAGE. This is the most expensive mistake we see. If there is a hole in your roof and rain coming through it, the damage is getting worse by the hour, and every policy expects you to take reasonable steps to prevent further loss — not to sit under it waiting for an appointment. Photograph everything first, from several angles, before anybody moves anything. Then get the tree off and the opening covered. Photographs are what let you prove what the storm did versus what the next three days of rain did.\n\nWHAT WE DO ON OUR SIDE. We photograph the damage before we touch it, tarp openings as part of the emergency call, itemize the invoice so each line maps to something an adjuster can approve, bill your insurance directly, and talk to your adjuster. We have worked a lot of these claims in Onslow County and we know what documentation moves them along. What we will not do is tell you an outcome is guaranteed — that decision is the carrier's, and any tree company promising otherwise is promising something it does not control.",
-        },
-        {
           heading: "My neighbor's tree fell on my property — who pays?",
           text: `Your policy, not theirs. A healthy tree blown down in a storm is treated as an act of nature, and the property it lands on is the one that claims it — which is usually not the answer people are hoping for. It is the most common question we get after a storm.\n\nYou file with your own homeowners insurance and handle the cleanup, even though the tree grew in someone else's yard. The Insurance Information Institute puts it in four words: "${SOURCES.iiiTreeFalls.quote}" In most cases an insurer is not going to spend time working out where a tree or its branches originally came from. The same limits apply as anywhere else on this page, including the $500 standard cap on removal itself.\n\nTHE EXCEPTION, AND IT IS A REAL ONE. If the tree was visibly dead, diseased or neglected, and the owner knew or reasonably should have known, that changes the picture — this is negligence rather than an act of nature, and the tree's owner may be liable. Poor maintenance is not something a homeowners policy is meant to cover. In practice your insurer may pay your claim and then pursue the neighbor's insurer to recover it, a process called subrogation; if that succeeds you can get your deductible back.\n\nWHAT THAT MEANS PRACTICALLY. If you have been looking at a dead tree leaning over your fence for two years, document it now, while it is still standing. Photographs with dates, and a written note to your neighbor, are worth considerably more than your recollection afterward. And if it is your tree that is dead, that is the cheapest possible moment to deal with it.\n\nNot legal or insurance advice; talk to your insurer. Your declarations page and your adjuster beat anything written here, and liability questions are for an attorney rather than a tree company. There is a fuller set of neighbour-tree answers, each one cited to a North Carolina source, on our neighbour tree problems page — linked below.`,
         },
@@ -212,10 +208,12 @@ A storm-damaged tree that is NOT on a structure is ordinary removal work and pri
             by this id. */}
         <section id="storm-insurance" className="py-12 bg-black border-t border-gray-800">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-            <h2 className="text-2xl font-bold text-white mb-4">Where the $500 Figure Comes From</h2>
+            <h2 className="text-2xl font-bold text-white mb-4">Does homeowners insurance cover it?</h2>
             <p className="text-gray-300 text-lg leading-relaxed">
-              The standard tree-removal provision quoted above is described by the state
-              regulator, not by us —{' '}
+              Usually, when the tree has damaged a covered structure such as the house, garage, fence
+              or shed, and your deductible applies. A tree that hits nothing is usually yours to
+              remove: the standard North Carolina policy pays up to $500 per loss only if the tree
+              damaged a structure or blocked the driveway (
               <a
                 href={SOURCES.ncdoiHomeowners.url}
                 target="_blank"
@@ -224,8 +222,15 @@ A storm-damaged tree that is NOT on a structure is ordinary removal work and pri
               >
                 {SOURCES.ncdoiHomeowners.label}
               </a>
-              . Your own declarations page still governs your policy, and some carriers
-              write more coverage than the standard.
+              ). Named-storm deductibles, lightning, what the $500 does and does not cover, and what
+              to do before the adjuster arrives are all on one page:{' '}
+              <Link
+                to="/does-insurance-cover-tree-removal-nc"
+                className="text-red-500 hover:text-red-400 underline underline-offset-2 transition-colors font-semibold"
+              >
+                does insurance cover tree removal in North Carolina
+              </Link>
+              .
             </p>
           </div>
         </section>
@@ -258,13 +263,16 @@ A storm-damaged tree that is NOT on a structure is ordinary removal work and pri
         ]
       }}
       /* Section indices: 0 services · 1 when-to-call · 2 same-day · 3 cost ·
-         4 another-crew · 5 storm cleanup · 6 insurance · 7 neighbour.
+         4 another-crew · 5 storm cleanup · 6 neighbour. (Insurance moved to
+         its own guide 2026-12-10; a summary + link sits in #storm-insurance.)
          Kept in sync by hand — if a section is added or removed above,
          re-check these. */
       sectionLinks={{
         3: { href: "/tree-removal-cost-north-carolina", label: "Full tree removal cost breakdown for Jacksonville, NC" },
         4: { href: "/resistograph-tree-testing-jacksonville-nc", label: "Resistograph testing — measuring a trunk instead of guessing" },
-        7: {
+        // Was 7 until 2026-12-10: the insurance section (old index 6) moved to
+        // /does-insurance-cover-tree-removal-nc, so the neighbor section is 6.
+        6: {
           href: "/neighbor-tree-problems-jacksonville-nc",
           label: "Neighbor tree problems: who can cut, who pays, and what to do",
         }

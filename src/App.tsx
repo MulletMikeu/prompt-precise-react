@@ -184,6 +184,7 @@ export const routes: RouteRecord[] = [
       { path: "tree-removal-cost-north-carolina", lazy: page(() => import("./pages/TreeRemovalCost")) },
       { path: "tree-removal-near-house-jacksonville-nc", lazy: page(() => import("./pages/TreeRemovalNearHouse")) },
       { path: "do-you-need-a-permit-to-remove-a-tree-nc", lazy: page(() => import("./pages/TreeRemovalPermitNC")) },
+      { path: "does-insurance-cover-tree-removal-nc", lazy: page(() => import("./pages/InsuranceTreeRemovalNC")) },
       { path: "leaning-tree-dangerous-after-storm", lazy: page(() => import("./pages/LeaningTreeDangerous")) },
       { path: "neighbor-tree-problems-jacksonville-nc", lazy: page(() => import("./pages/NeighborTreeProblems")) },
       { path: "pine-tree-problems-jacksonville-nc", lazy: page(() => import("./pages/PineTreeProblems")) },

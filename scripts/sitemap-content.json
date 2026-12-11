@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-24",
+  "generated": "2026-12-10",
   "pages": {
     "/": {
-      "fingerprint": "afb3ea142ec1913d54f8772490e1cafc049a1cec3896f4aa17d913eebe441628",
-      "lastmod": "2026-11-24"
+      "fingerprint": "294c3b228d8ee56684172c8ec169f3943668fdcc35d91ddfda7a0a6e3e38e8b4",
+      "lastmod": "2026-12-10"
     },
     "/services": {
       "fingerprint": "c1310650c0e552a873af4294518fad495eab95f054c7be7828ef59b39d6df30b",
@@ -26,8 +26,8 @@
       "lastmod": "2026-11-24"
     },
     "/blog": {
-      "fingerprint": "5587212b132dea0e378be7187ce49edd11d4922d20ada7598cf58d093ce37b76",
-      "lastmod": "2026-11-24"
+      "fingerprint": "ec3e7261fee8bad4425f4b90195ae00961a9e3217c310dfb5ed82271d868b1a1",
+      "lastmod": "2026-12-10"
     },
     "/tree-talk": {
       "fingerprint": "4fdfddb3ea1819bfd60bc3889b5d60b064e477d99c8125a2e0f6acc75795b14b",
@@ -62,8 +62,8 @@
       "lastmod": "2026-11-24"
     },
     "/emergency-tree-service-jacksonville-nc": {
-      "fingerprint": "75092046adb8d896e7bab0eb7690d78196f14bc546d8a58e661f3b362ff80130",
-      "lastmod": "2026-11-24"
+      "fingerprint": "50317faa89e12ecc31e8f99059659cde32fedfd8f876bff60bff9d43ef0b5071",
+      "lastmod": "2026-12-10"
     },
     "/spider-lift-tree-removal-jacksonville-nc": {
       "fingerprint": "6b0c7211c73e15e2eb91a6a267878c8803ae7e1a59c2423d90b6eb99f9078587",
@@ -108,6 +108,10 @@
     "/do-you-need-a-permit-to-remove-a-tree-nc": {
       "fingerprint": "0491ad38fe0f3350701a3db7c1f01d1ff187106ef3c2ac5ff6ad4bb8f31b644f",
       "lastmod": "2026-11-24"
+    },
+    "/does-insurance-cover-tree-removal-nc": {
+      "fingerprint": "d7960ceba148f400cae457e142bd1e8d7a0224fb6905ccf2b3ed98931ccaf4ab",
+      "lastmod": "2026-12-10"
     },
     "/leaning-tree-dangerous-after-storm": {
       "fingerprint": "dee38d78c972dc88b218c60e0112be9edd43e833cc9411cb6dade7dfda114a80",
