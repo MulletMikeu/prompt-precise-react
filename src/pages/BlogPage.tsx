@@ -9,6 +9,13 @@ const CANONICAL = "https://godhans.com/blog";
 
 const GUIDES = [
   {
+    // Moved here from the footer's old "Quick Links" column (2026-12-10,
+    // playbook D04-8), so /tree-talk keeps an editorial link.
+    title: "Tree Talk with Mike",
+    href: "/tree-talk",
+    desc: "Straight talk on tree care from Michael Godbersen, owner of Godhans Tree Company in Jacksonville, NC.",
+  },
+  {
     title: "How Much Does Tree Removal Cost in Jacksonville, NC?",
     href: "/tree-removal-cost-north-carolina",
     desc: "A breakdown of what affects tree removal pricing in Jacksonville, NC — size, location, complexity, and what to expect from a free estimate.",

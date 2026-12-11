@@ -95,13 +95,10 @@ const NO_HINTING = false;
  * something nobody has reported, so the synthesis stands.
  */
 const FACES = [
+  // Playbook D02-4 (2026-12-10): 3 static files max.
   "barlow-400",
-  "barlow-500",
-  "barlow-600",
   "barlow-700",
-  "barlow-condensed-600",
   "barlow-condensed-700",
-  "barlow-condensed-800",
 ];
 
 /**

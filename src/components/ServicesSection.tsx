@@ -136,7 +136,7 @@ export default function ServicesSection() {
         {/* Bottom CTA */}
         <div className="mt-12 text-center">
           <Link to="/services" className="btn-outline">
-            View All Services
+            See every tree service we offer
           </Link>
         </div>
       </div>

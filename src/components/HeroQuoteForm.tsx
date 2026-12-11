@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ValidationError } from '@formspree/react';
 import { BUSINESS } from '../data/siteData';
 import {
+  FORMSPREE_FORM_ID,
   Honeypot,
   PhoneConsentLine,
   useQuoteSubmission,
@@ -62,7 +63,7 @@ const STEP2_REQUIRED: Field[] = ['name', 'phone'];
 function validateStep1(data: FormData): Errors {
   const errors: Errors = {};
   if (!data.get('service')) errors.service = 'Please choose how we can help.';
-  if (!data.get('town')) errors.town = 'Please choose your town.';
+  if (!String(data.get('town') ?? '').trim()) errors.town = 'Please type your town.';
   return errors;
 }
 
@@ -226,7 +227,24 @@ export default function HeroQuoteForm() {
             </p>
           </div>
         ) : (
-          <form ref={formRef} onSubmit={onSubmit} onChange={onChange} noValidate>
+          /* Playbook D04-4: the form must post without JavaScript. With JS,
+             onSubmit prevents the native post and Formspree's hook sends it.
+             Without JS, the browser posts straight to Formspree, and the
+             <noscript> style below shows both steps and the submit button. */
+          <form
+            ref={formRef}
+            action={`https://formspree.io/f/${FORMSPREE_FORM_ID}`}
+            method="POST"
+            onSubmit={onSubmit}
+            onChange={onChange}
+            noValidate
+          >
+            <noscript
+              dangerouslySetInnerHTML={{
+                __html:
+                  '<style>.hq-step2[hidden]{display:block!important}.hq-step1 .hq-next,.hq-back,#hq-step-label{display:none!important}</style>',
+              }}
+            />
             <input type="hidden" name="page-source" value={FORM_SOURCE} />
             <Honeypot idPrefix="hq" />
 
@@ -259,23 +277,26 @@ export default function HeroQuoteForm() {
                   <label htmlFor="hq-town" className="hq-legend">
                     Which town?<span className="hq-req"> *</span>
                   </label>
-                  <select
+                  {/* Playbook D04-4: a long list (11 towns) is type-ahead, not
+                      a long drop-down. The datalist suggests our towns as the
+                      visitor types; any other town is accepted as typed. */}
+                  <input
                     id="hq-town"
+                    type="text"
                     name="town"
-                    defaultValue=""
+                    list="hq-town-list"
+                    autoComplete="address-level2"
+                    maxLength={60}
+                    placeholder="Start typing, e.g. Hubert"
                     aria-invalid={errors.town ? true : undefined}
                     aria-describedby={errors.town ? 'hq-town-error' : undefined}
                     className="hq-input"
-                  >
-                    <option value="" disabled>
-                      Choose your town…
-                    </option>
-                    {TOWNS.map((town) => (
-                      <option key={town} value={town}>
-                        {town}
-                      </option>
+                  />
+                  <datalist id="hq-town-list">
+                    {TOWNS.filter((town) => town !== 'Somewhere else').map((town) => (
+                      <option key={town} value={town} />
                     ))}
-                  </select>
+                  </datalist>
                   {errors.town && (
                     <p id="hq-town-error" role="alert" className="hq-error">
                       {errors.town}

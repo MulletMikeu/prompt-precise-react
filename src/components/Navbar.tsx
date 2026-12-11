@@ -46,7 +46,7 @@ export default function Navbar() {
       <nav className="container-brand" aria-label="Main navigation">
         <div className="flex items-center justify-between h-16">
 
-          <Link to="/" className="flex items-center gap-3 flex-shrink-0">
+          <Link to="/" className="flex items-center gap-3 flex-shrink-0 min-h-[44px]">
             {/* The "G" is drawn by CSS (before:content), not a text node, so
                 crawlers and screen readers read the link as exactly "Godhans
                 Tree Company" instead of "GGodhansTree Company". The {" "}
@@ -87,8 +87,18 @@ export default function Navbar() {
             </Link>
           </div>
 
+          {/* D02-7: the phone is tappable in the header on every page, mobile
+              included (>=44px target). */}
+          <a
+            href={BUSINESS.phoneHref}
+            className="lg:hidden ml-auto mr-1 inline-flex items-center min-h-[44px] px-2 text-sm font-bold tracking-wide text-white whitespace-nowrap"
+            style={{ fontVariantNumeric: "tabular-nums" }}
+          >
+            {BUSINESS.phone}
+          </a>
+
           <button
-            className="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5"
+            className="lg:hidden flex flex-col justify-center items-center w-11 h-11 gap-1.5"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
