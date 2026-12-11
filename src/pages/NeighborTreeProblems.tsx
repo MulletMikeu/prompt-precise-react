@@ -300,7 +300,7 @@ export default function NeighborTreeProblems() {
         heading: 'Related',
         intro: 'The pages behind the answers above:',
         links: [
-          { href: '/emergency-tree-service-jacksonville-nc', label: 'Emergency, storm cleanup and what insurance covers', blurb: 'The full account of the $500 provision, the debris sublimit, and subrogation.' },
+          { href: '/does-insurance-cover-tree-removal-nc', label: 'Does homeowners insurance cover tree removal in NC?', blurb: 'The full account of the $500 provision, named-storm deductibles, and the mitigation-versus-debris split.' },
           { href: '/resistograph-tree-testing-jacksonville-nc', label: 'Resistograph testing and arborist assessments', blurb: 'Measuring what is left inside a trunk, and what a written assessment costs.' },
           { href: '/leaning-tree-dangerous-after-storm', label: 'Is a leaning tree dangerous after a storm?', blurb: 'Which leans matter, and why a lifted root plate ends the conversation.' },
           { href: '/tree-removal-near-house-jacksonville-nc', label: 'Tree removal near a house', blurb: 'What changes when position, not size, sets the price.' },

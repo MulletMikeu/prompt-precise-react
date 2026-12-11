@@ -73,6 +73,17 @@ export const EMERGENCY_JOB_PHOTOS: JobPhoto[] = [
 ];
 
 /** Intro line above the gallery. Empty string hides it. */
+/**
+ * The two photos that document the claim (the puncture, and the opening
+ * tarped the same visit) are shown on the insurance guide, not in the
+ * emergency page gallery, so no proof is shared between the two pages
+ * (playbook D05-7). 2026-12-10.
+ */
+export const INSURANCE_DOC_PHOTO_BASES = [
+  '/images/jobs/massey/massey-03-roof-puncture',
+  '/images/jobs/massey/massey-06-roof-tarped',
+] as const;
+
 export const EMERGENCY_JOB_INTRO =
   "A Jacksonville home after a September 2026 storm. Photos from the job; the homeowner's details are removed.";
 

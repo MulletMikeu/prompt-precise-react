@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { EMERGENCY_INVOICES, EMERGENCY_INVOICE_CAVEAT } from '@/data/ownerContent';
 import { SOURCES } from '@/data/siteData';
 
@@ -20,6 +20,10 @@ import { SOURCES } from '@/data/siteData';
  * window — the page body never scrolls horizontally either way.
  */
 export default function SampleEmergencyInvoice() {
+  // On the insurance guide itself, the "how insurance handles it" link would
+  // point at the page the reader is already on, so it is hidden there.
+  const { pathname } = useLocation();
+  const onInsuranceGuide = pathname.startsWith('/does-insurance-cover-tree-removal-nc');
   if (EMERGENCY_INVOICES.length === 0) return null;
 
   return (
@@ -119,14 +123,15 @@ export default function SampleEmergencyInvoice() {
           . Your declarations page governs your policy.
         </p>
 
-        <p className="mt-6">
-          <Link
-            to="/emergency-tree-service-jacksonville-nc#storm-insurance"
-            className="text-red-500 hover:text-red-400 underline underline-offset-2 transition-colors font-semibold text-lg"
-          >
-            How insurance handles tree removal →
-          </Link>
-        </p>
+        {!onInsuranceGuide && (
+          <p className="mt-6">
+            <Link
+              to="/does-insurance-cover-tree-removal-nc"
+              className="text-red-500 hover:text-red-400 underline underline-offset-2 transition-colors font-semibold text-lg"
+            >
+              How homeowners insurance handles tree removal in NC</Link>
+          </p>
+        )}
       </div>
     </section>
   );

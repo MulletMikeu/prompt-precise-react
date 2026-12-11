@@ -256,7 +256,7 @@
   main p a,
   main li > a:not([class]),
   .home-local-link {
-    padding-block: 13px;
+    padding-block: 14px;
   }
 
   h1, h2, h3, h4, h5, h6 {

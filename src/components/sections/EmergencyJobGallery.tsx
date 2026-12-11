@@ -1,4 +1,9 @@
-import { EMERGENCY_JOB_PHOTOS, EMERGENCY_JOB_INTRO } from '@/data/ownerContent';
+import { EMERGENCY_JOB_PHOTOS, EMERGENCY_JOB_INTRO, INSURANCE_DOC_PHOTO_BASES } from '@/data/ownerContent';
+
+// The claim-documentation photos live on the insurance guide (D05-7, 2026-12-10).
+const PHOTOS = EMERGENCY_JOB_PHOTOS.filter(
+  (p) => !(INSURANCE_DOC_PHOTO_BASES as readonly string[]).includes(p.base),
+);
 
 /**
  * "A Real Emergency Job, Start to Finish" — the photo proof above the sample
@@ -22,7 +27,7 @@ import { EMERGENCY_JOB_PHOTOS, EMERGENCY_JOB_INTRO } from '@/data/ownerContent';
  * as intentional.
  */
 export default function EmergencyJobGallery() {
-  if (EMERGENCY_JOB_PHOTOS.length === 0) return null;
+  if (PHOTOS.length === 0) return null;
 
   return (
     <section
@@ -44,7 +49,7 @@ export default function EmergencyJobGallery() {
         )}
 
         <ol className="grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 list-none m-0 p-0 items-start">
-          {EMERGENCY_JOB_PHOTOS.map((photo, i) => (
+          {PHOTOS.map((photo, i) => (
             <li key={photo.base} className="m-0 p-0" style={{ maxWidth: '320px' }}>
               <figure className="m-0">
                 <div className="rounded-lg overflow-hidden border-2 border-gray-800 bg-black">
