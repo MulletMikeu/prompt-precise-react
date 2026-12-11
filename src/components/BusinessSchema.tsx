@@ -1,5 +1,5 @@
 import { Head as Helmet } from 'vite-react-ssg';
-import { AUTHOR, BUSINESS, BUSINESS_ID, JAMES, SITE_URL, WEBSITE_ID } from '../data/siteData';
+import { AUTHOR, BUSINESS, BUSINESS_ID, ENTITY_STATEMENT, JAMES, SITE_URL, WEBSITE_ID } from '../data/siteData';
 
 const ABOUT_URL = `${SITE_URL}/about`;
 
@@ -54,8 +54,9 @@ const businessSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
   image: `${SITE_URL}/og-image-v2.jpg`,
-  description:
-    'Veteran-owned tree service in Jacksonville, NC specializing in tree removal, trimming, stump grinding, and emergency storm cleanup. Locally owned, fully insured with every machine individually covered, free estimates, 24/7 emergency response.',
+  // Opens with the owner-approved ENTITY_STATEMENT (D05-11), then the facts
+  // the old description carried.
+  description: `${ENTITY_STATEMENT} Veteran-owned. Tree removal, trimming, stump grinding and 24/7 emergency storm cleanup, fully insured with every machine individually covered.`,
   telephone: BUSINESS.phoneRaw,
   email: BUSINESS.email,
   address: {

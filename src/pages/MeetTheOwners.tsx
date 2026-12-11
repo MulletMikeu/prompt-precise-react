@@ -1,6 +1,6 @@
 import { Head as Helmet } from 'vite-react-ssg';
 import { Link } from 'react-router-dom';
-import { AUTHOR, BUSINESS, BUSINESS_ID, CREDENTIAL, JAMES, SITE_URL, WEBSITE_ID } from '../data/siteData';
+import { AUTHOR, BUSINESS, BUSINESS_ID, CREDENTIAL, ENTITY_STATEMENT, JAMES, SITE_URL, WEBSITE_ID } from '../data/siteData';
 
 /**
  * Portrait sources, hoisted so the <img> and the Person node's `image` read the
@@ -68,7 +68,8 @@ const PAGE_DESCRIPTION = `Meet ${AUTHOR.name}, USMC veteran and ${AUTHOR.role.to
  * cannot say one thing and the heading three inches below it another, which is
  * what happened before: Michael's heading read "Co-Owner" while he is the owner.
  */
-const INTRO_TEXT = `${BUSINESS.name} is a veteran-owned, family-operated company built on safety, precision, and a commitment to leaving every property better than we arrived. ${AUTHOR.name} is the ${AUTHOR.role.toLowerCase()} and writes everything you read on this site; his brother ${JAMES.name} is the ${JAMES.role.toLowerCase()}. One of them works in the canopy and one runs the ground and the heavy equipment, which between them covers everything from routine tree care to the most complex and hazardous removals.`;
+// Opens with the owner-approved ENTITY_STATEMENT (playbook D07-2, D05-11).
+const INTRO_TEXT = `${ENTITY_STATEMENT} We are veteran-owned and family-operated. ${AUTHOR.name} is the ${AUTHOR.role.toLowerCase()} and writes everything you read on this site; his brother ${JAMES.name} is the ${JAMES.role.toLowerCase()}. One of them works in the canopy and one runs the ground and the heavy equipment, which between them covers everything from routine tree care to the most complex and hazardous removals.`;
 
 const MISSION_STATEMENT = 'Our mission is to leave every property better than we arrived.';
 

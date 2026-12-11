@@ -119,37 +119,22 @@
   line-gap-override: 0%;
 }
 
+/* Playbook D02-4: Barlow has no variable release, so max 3 static files.
+ * Each file covers a weight range, so 500/600/800 requests use the nearest
+ * real file instead of a faux bold. (2026-12-10) */
 @font-face {
   font-family: 'Barlow Condensed';
   font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/barlow-condensed-600.woff2') format('woff2');
-  unicode-range: U+000D, U+0020-007E, U+00A0, U+00A9, U+00AD, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
-}
-
-@font-face {
-  font-family: 'Barlow Condensed';
-  font-style: normal;
-  font-weight: 700;
+  font-weight: 600 800;
   font-display: swap;
   src: url('/fonts/barlow-condensed-700.woff2') format('woff2');
   unicode-range: U+000D, U+0020-007E, U+00A0, U+00A9, U+00AD, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
 }
 
 @font-face {
-  font-family: 'Barlow Condensed';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url('/fonts/barlow-condensed-800.woff2') format('woff2');
-  unicode-range: U+000D, U+0020-007E, U+00A0, U+00A9, U+00AD, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
-}
-
-@font-face {
   font-family: 'Barlow';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 500;
   font-display: swap;
   src: url('/fonts/barlow-400.woff2') format('woff2');
   unicode-range: U+000D, U+0020-007E, U+00A0, U+00A9, U+00AD, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
@@ -158,25 +143,7 @@
 @font-face {
   font-family: 'Barlow';
   font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/barlow-500.woff2') format('woff2');
-  unicode-range: U+000D, U+0020-007E, U+00A0, U+00A9, U+00AD, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
-}
-
-@font-face {
-  font-family: 'Barlow';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/barlow-600.woff2') format('woff2');
-  unicode-range: U+000D, U+0020-007E, U+00A0, U+00A9, U+00AD, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
-}
-
-@font-face {
-  font-family: 'Barlow';
-  font-style: normal;
-  font-weight: 700;
+  font-weight: 600 800;
   font-display: swap;
   src: url('/fonts/barlow-700.woff2') format('woff2');
   unicode-range: U+000D, U+0020-007E, U+00A0, U+00A9, U+00AD, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
@@ -273,6 +240,23 @@
     background: var(--black);
     color: var(--cream);
     line-height: 1.6;
+  }
+
+  /* Below lg the sticky call bar (D02-8) sits at the bottom: room for it at
+     the end of the page, and scroll padding so a focused item is never
+     scrolled behind it (WCAG 2.4.11). 80px >= bar height (48 + padding). */
+  @media (max-width: 1023.98px) {
+    body { padding-bottom: 80px; }
+    html { scroll-padding-bottom: 88px; scroll-padding-top: 80px; }
+  }
+
+  /* D02-7: 44px tap targets everywhere, in-sentence links included (BTR's
+     AAA choice). Vertical padding on an inline link grows its tap area
+     without moving the text around it. */
+  main p a,
+  main li > a:not([class]),
+  .home-local-link {
+    padding-block: 13px;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -770,6 +754,54 @@
     transform: translateY(-1px);
   }
 
+  /* Sticky mobile call bar (playbook D02-8). Opaque, two buttons, >=44px. */
+  .sticky-call-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: #0A0A0A;
+    border-top: 1px solid #2A2A2A;
+    transition: transform 0.2s;
+  }
+  .sticky-call-bar[data-hidden="true"] {
+    transform: translateY(110%);
+  }
+  .sticky-call-bar__btn {
+    flex: 1 1 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    padding: 0.25rem 0.5rem;
+  }
+  .sticky-call-bar__call {
+    background: var(--red);
+    color: #fff;
+  }
+  .sticky-call-bar__quote {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid var(--cream);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticky-call-bar { transition: none; }
+  }
+  @media (min-width: 1024px) {
+    .sticky-call-bar { display: none; }
+  }
+
   .card-dark {
     background: var(--gray-dark);
     border: 1px solid var(--gray-light);
@@ -964,6 +996,18 @@
   justify-content: center;
   margin-bottom: 0.75rem;
 }
+/* Fold test (D04-3, 2026-12-10): with the sticky call bar (D02-8) at the
+   bottom, the first row of service buttons must sit >= 8px above the bar at
+   375x667. Step 1 of the playbook's order is "tighten spacing": a slightly
+   shorter hero photo (still ~50% of the screen, cap 60%) and tighter gaps in
+   the form card. Mobile only; 768px+ is unchanged. */
+@media (max-width: 767.98px) {
+  .home-hero-media { height: clamp(256px, 38vh, 520px); }
+  .home-hero-call { margin-bottom: 0.5rem; }
+  .hq-card { padding: 1rem 1.25rem 1.25rem; }
+  .hq-proof { margin-bottom: 0.4rem; }
+  .hq-head { margin-bottom: 0.625rem; }
+}
 
 @media (min-width: 768px) {
   .home-hero { padding-top: 6rem; } /* fixed navbar: 32px red bar + 64px */
@@ -1061,7 +1105,9 @@
 .hq-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 44px;
   padding: 0.5rem 1rem;
   border: 2px solid #C9C9C2;
   border-radius: 9999px;

@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import StickyCallBar from "./components/StickyCallBar";
 import BusinessSchema from "./components/BusinessSchema";
 import { initAnalytics, trackPageView } from "./lib/analytics";
 // NOTE: HomePage is lazy like every other route — see the note on the "/" index
@@ -124,6 +125,7 @@ function RootLayout() {
         <Outlet />
       </div>
       <Footer />
+      <StickyCallBar />
     </div>
   );
 }
@@ -162,6 +164,7 @@ export const routes: RouteRecord[] = [
       { path: "tree-talk/summer-storms-not-hurricanes", lazy: page(() => import("./pages/tree-talk/SummerStormsNotHurricanes")) },
       { path: "privacy-policy", lazy: page(() => import("./pages/PrivacyPolicy")) },
       { path: "terms-of-service", lazy: page(() => import("./pages/TermsOfService")) },
+      { path: "accessibility", lazy: page(() => import("./pages/AccessibilityStatement")) },
       { path: "tree-removal-jacksonville-nc", lazy: page(() => import("./pages/TreeRemoval")) },
       { path: "tree-trimming-jacksonville-nc", lazy: page(() => import("./pages/TreeTrimming")) },
       { path: "stump-grinding-jacksonville-nc", lazy: page(() => import("./pages/StumpGrinding")) },

@@ -462,6 +462,17 @@ export const STORM_LEAD = {
 } as const;
 
 /**
+ * ENTITY_STATEMENT: the one "who we are / known for" line (playbook D05-11,
+ * D07-2, D09-9). Owner-approved 2026-12-10, recorded in godhans-shared
+ * DECISIONS.md. The same words go on the homepage intro, the About opening,
+ * the LocalBusiness description and the GBP description, so never reword it
+ * in one place only. The job count is read from BUSINESS, never typed.
+ * "bill your insurance directly" is the approved first clause of the
+ * 2026-10-10 insurance hedge; it makes no promise about cost.
+ */
+export const ENTITY_STATEMENT = `${BUSINESS.name} is a tree service in ${BUSINESS.address.city}, ${BUSINESS.address.state}. When a storm puts a tree on your house, we remove it, document it for your adjuster and bill your insurance directly. Over ${BUSINESS.jobsCompleted.replace('+', '')} jobs handled safely in ${BUSINESS.county} since ${BUSINESS.founded}.`;
+
+/**
  * CREDENTIAL — single source of truth for the trust/credential block rendered by
  * <WhyChooseGodhans/> across service + city pages (Phase 4). No page hardcodes
  * this text. "since 2013" is operating history; the LLC bullet carries no year —

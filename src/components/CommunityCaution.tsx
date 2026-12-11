@@ -26,7 +26,7 @@ export default function CommunityCaution({ className = "" }: { className?: strin
           className="font-semibold underline underline-offset-2 whitespace-nowrap"
           style={{ color: "var(--red-text)" }}
         >
-          Read Tree Talk →
+          Read Mike's note on summer storms →
         </Link>
       </p>
     </aside>

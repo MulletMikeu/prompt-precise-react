@@ -1,5 +1,5 @@
 import { Head as Helmet } from 'vite-react-ssg';
-import { BUSINESS } from "../data/siteData";
+import { BUSINESS, ENTITY_STATEMENT } from "../data/siteData";
 import HomeHero from "../components/HomeHero";
 import HomeLocal from "../components/HomeLocal";
 import ServicesSection from "../components/ServicesSection";
@@ -34,7 +34,7 @@ const TITLE = "Tree Service Jacksonville NC | Veteran-Owned | Godhans";
 const DESC = `Veteran-owned tree service in Jacksonville, NC. ${BUSINESS.jobsCompleted} jobs in ${BUSINESS.county} since ${BUSINESS.founded}, rated ${BUSINESS.reviewRating} on ${BUSINESS.reviewCount} Google reviews. Open ${BUSINESS.hoursShort} — free estimates.`;
 
 /** One string, so SSR emits one text node (no <!-- --> splits) — no prices. */
-const INTRO = `Godhans Tree Company is a veteran-owned tree service in Jacksonville, NC. Since ${BUSINESS.founded} we've completed ${BUSINESS.jobsCompleted} jobs across ${BUSINESS.county} — removals, trimming, stump grinding and 24/7 storm work — with our own crew and a 90-ft spider lift for the trees others can't reach.`;
+const INTRO = `${ENTITY_STATEMENT} Veteran-owned, with our own crew and a 90-ft spider lift for the trees others can't reach.`;
 
 export default function HomePage() {
   return (
@@ -57,11 +57,17 @@ export default function HomePage() {
 
       <main id="main-content">
         <HomeHero />
+        {/* The owner-approved entity statement (D05-11 "homepage intro"),
+            directly under the hero + form, ahead of the service cards. */}
         <section className="home-intro" aria-label="About Godhans Tree Company">
           <div className="container-brand">
             <p className="home-intro-text">{INTRO}</p>
           </div>
         </section>
+        {/* Playbook D04-5 order: hero + form, then services, then proof.
+            The Ship M local content stays on the page, below the reviews. */}
+        <ServicesSection />
+        <ReviewsSection />
         <HomeLocal />
         {/* Ship P: after the local section, well below the hero and its form. */}
         <section style={{ background: "#0A0A0A" }} className="pb-12">
@@ -69,8 +75,6 @@ export default function HomePage() {
             <CommunityCaution className="max-w-3xl" />
           </div>
         </section>
-        <ServicesSection />
-        <ReviewsSection />
         <ServiceAreaSection />
         <TrustSection />
         <CTABanner />

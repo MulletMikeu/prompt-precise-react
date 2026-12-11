@@ -89,6 +89,31 @@ export default function HomeLocal() {
     <section className="home-local" aria-label="Local tree service in Jacksonville, NC">
       <div className="container-brand">
         <h2 className="home-local-h2">The crew behind Godhans</h2>
+        {/* Playbook D04-10: owner name + real photo + real story on the
+            homepage. Same photo as /about (real, not stock). */}
+        <figure className="mb-6" style={{ maxWidth: "280px" }}>
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/images/owner-michael-godhans-jacksonville-nc-600.avif 600w, /images/owner-michael-godhans-jacksonville-nc-900.avif 900w"
+              sizes="280px"
+            />
+            <img
+              src="/images/owner-michael-godhans-jacksonville-nc-600.webp"
+              srcSet="/images/owner-michael-godhans-jacksonville-nc-600.webp 600w, /images/owner-michael-godhans-jacksonville-nc-900.webp 900w"
+              sizes="280px"
+              width={600}
+              height={704}
+              alt="Michael Godbersen, owner of Godhans Tree Company in Jacksonville, NC."
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto"
+            />
+          </picture>
+          <figcaption className="text-sm mt-2" style={{ color: "#888888" }}>
+            Michael Godbersen, owner and USMC veteran
+          </figcaption>
+        </figure>
         <p>
           {`Godhans Tree Company is run out of Jacksonville by the people who do the work. When you call, you're not routed through a national dispatcher — you're talking to the crew that will be standing in your yard, and to Michael, who reads every tree before we touch it. We don't subcontract, so the insurance you verify is the insurance covering the people on your property.`}
         </p>
@@ -137,7 +162,7 @@ export default function HomeLocal() {
           <p className="home-local-cta-line">Want Mike to look at your tree?</p>
           <div className="home-local-cta-actions">
             <a href="#estimate" onClick={goToEstimate} className="btn-primary">
-              Schedule with Mike Today
+              Start your free quote with Mike
             </a>
             <a href={BUSINESS.phoneHref} className={LINK}>
               {`or call ${BUSINESS.phone} — we answer ${BUSINESS.hoursShort}`}
@@ -161,7 +186,7 @@ export default function HomeLocal() {
         <ul className="home-local-list">
           <li>
             {"Gene Circle, Jacksonville — a 105-foot tulip poplar, dead-topped and rotting, eight feet from the house with a bee hive sixty feet up inside it, and a 120-foot pine rigged out over a fence beside it. We measured the decay with our resistograph before anyone left the ground. "}
-            <Link to="/tree-removal-jacksonville-nc" className={LINK}>How we took both down</Link>
+            <Link to="/tree-removal-jacksonville-nc" className={LINK}>How we removed both Gene Circle trees</Link>
             {"."}
           </li>
           <li>

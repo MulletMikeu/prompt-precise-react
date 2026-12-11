@@ -33,7 +33,10 @@ import { HERO_IMAGE_SIZES, heroSrcset } from "./src/data/heroImage";
 const ROUTE_FONT_PRELOADS: Record<string, string[]> = {
   // The homepage H1 over the hero photo (.home-hero-h1) is set in Barlow
   // Condensed 800 — the only face that renders it.
-  "/": ["/fonts/barlow-condensed-800.woff2"],
+  // 2026-12-10 (playbook D02-4, 3 font files max): the 800 file is gone and the
+  // 700 file now serves 600-800. index.html already preloads it on every page,
+  // so the de-dupe below skips this entry; it is kept to document the H1 face.
+  "/": ["/fonts/barlow-condensed-700.woff2"],
 };
 
 /**
