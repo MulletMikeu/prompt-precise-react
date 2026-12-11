@@ -26,11 +26,17 @@ import CommunityCaution from "../components/CommunityCaution";
  * (<HomeLocal/>, between the intro and the service cards) and the hub 301s to
  * "/", as does the retired residential page. The "★" left the description.
  *
- * TITLE is unchanged from Ship I: the exact-match head term in front, then the
- * one claim no competitor here can copy. DESC dropped its price floor; every
+ * TITLE: switched to the playbook format on 2026-12-10 (note below). DESC
+ * dropped its price floor; every
  * figure in it is interpolated from BUSINESS, never typed.
  */
-const TITLE = "Tree Service Jacksonville NC | Veteran-Owned | Godhans";
+/* 2026-12-10, owner-approved ("do these"): playbook D04-6 format
+   `<Category> in <City>, <ST> | <Brand>`, 55 chars. Replaces the Ship I title
+   "Tree Service Jacksonville NC | Veteran-Owned | Godhans". D04-2 baseline (GSC,
+   2026-06-10..12-08): tree service jacksonville nc 18.3 · tree removal
+   jacksonville nc 15.8 · tree trimming jacksonville nc 8.3 · godhans 2.5.
+   Re-check positions ~4 weeks after deploy; logged in godhans-shared ships. */
+const TITLE = "Tree Service in Jacksonville, NC | Godhans Tree Company";
 const DESC = `Veteran-owned tree service in Jacksonville, NC. ${BUSINESS.jobsCompleted} jobs in ${BUSINESS.county} since ${BUSINESS.founded}, rated ${BUSINESS.reviewRating} on ${BUSINESS.reviewCount} Google reviews. Open ${BUSINESS.hoursShort} — free estimates.`;
 
 /** One string, so SSR emits one text node (no <!-- --> splits) — no prices. */
