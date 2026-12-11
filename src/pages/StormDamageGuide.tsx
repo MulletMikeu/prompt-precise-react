@@ -69,7 +69,7 @@ export default function StormDamageGuide() {
             {"\n• Support a weak union rather than losing the whole tree — "}
             <Link to="/tree-cabling-bracing-jacksonville-nc" className={PROSE_LINK}>cabling and bracing</Link>
             {"\n• Settle what your policy covers before you need to know — "}
-            <Link to="/emergency-tree-service-jacksonville-nc" className={PROSE_LINK}>storm cleanup and insurance</Link>
+            <Link to="/does-insurance-cover-tree-removal-nc" className={PROSE_LINK}>what homeowners insurance covers for trees in NC</Link>
             {"\n• And if one is already leaning, that is its own question — "}
             <Link to="/leaning-tree-dangerous-after-storm" className={PROSE_LINK}>is a leaning tree dangerous after a storm?</Link>
             {"\n\nNone of this makes a tree storm-proof. What it does is remove the failures that were predictable, which in our experience is most of them."}
@@ -268,7 +268,7 @@ export default function StormDamageGuide() {
         intro: 'The pages that cover each piece of this in full:',
         links: [
           { href: '/tree-trimming-jacksonville-nc', label: 'Tree trimming and weight reduction', blurb: 'What we take off, what it costs, and why we will not top a tree.' },
-          { href: '/emergency-tree-service-jacksonville-nc', label: 'Emergency tree service and storm cleanup', blurb: 'A tree already on the structure — response, tarping, what it prices at, and the mitigation-versus-debris split that decides what insurance pays.' },
+          { href: '/emergency-tree-service-jacksonville-nc', label: 'Emergency tree service and storm cleanup', blurb: 'A tree already on the structure - response, tarping and what it prices at.' },
           { href: '/leaning-tree-dangerous-after-storm', label: 'Is a leaning tree dangerous after a storm?', blurb: 'Which leans are a problem, and which have been fine for twenty years.' },
           { href: '/resistograph-tree-testing-jacksonville-nc', label: 'Resistograph testing', blurb: 'Measuring how much sound wood is left before a storm finds out for you.' },
           { href: '/pine-tree-problems-jacksonville-nc', label: 'Is my pine dying or dangerous?', blurb: 'Lightning browns 30 to 40 percent of a canopy and leaves spiral cracks — plus what beetle pitch tubes mean.' },

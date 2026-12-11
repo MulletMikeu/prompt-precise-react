@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import ServicePage from './ServicePage';
 import SampleEmergencyInvoice from '@/components/sections/SampleEmergencyInvoice';
 import { BUSINESS, SOURCES, YEAR_FOUNDED_LOCAL } from '../data/siteData';
+import { EMERGENCY_JOB_PHOTOS, INSURANCE_DOC_PHOTO_BASES } from '@/data/ownerContent';
+
+/** The claim-documentation photos from the Sept 2026 job (D05-7: own photos). */
+const DOC_PHOTOS = EMERGENCY_JOB_PHOTOS.filter((ph) =>
+  (INSURANCE_DOC_PHOTO_BASES as readonly string[]).includes(ph.base),
+);
 
 /**
  * /does-insurance-cover-tree-removal-nc (built 2026-12-10, owner-approved).
@@ -110,6 +116,32 @@ function InsuranceAnswer() {
               the adjuster, but we make the case when what is left still threatens the house.
             </p>
           </div>
+          {DOC_PHOTOS.length > 0 && (
+            <ul className="grid grid-cols-2 gap-4 sm:gap-6 list-none m-0 p-0 mt-8 items-start">
+              {DOC_PHOTOS.map((ph) => (
+                <li key={ph.base} className="m-0 p-0">
+                  <figure className="m-0">
+                    <div className="rounded-lg overflow-hidden border-2 border-gray-800 bg-black">
+                      <picture>
+                        <source type="image/webp" srcSet={`${ph.base}.webp`} />
+                        <img
+                          src={`${ph.base}.jpg`}
+                          alt={`${ph.caption}, Jacksonville, NC, September 2026`}
+                          width={ph.width}
+                          height={ph.height}
+                          sizes="(min-width: 768px) 360px, 45vw"
+                          loading="lazy"
+                          decoding="async"
+                          className="block w-full h-auto"
+                        />
+                      </picture>
+                    </div>
+                    <figcaption className="mt-2 text-gray-300 text-sm leading-snug">{ph.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
 
@@ -141,14 +173,6 @@ function InsuranceAnswer() {
             are for an attorney.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3">
-            <Link to="/emergency-tree-service-jacksonville-nc" className={`${LINK} font-semibold text-lg`}>
-              24/7 emergency tree removal in Jacksonville, NC
-            </Link>
-            <Link to="/tree-removal-cost-north-carolina" className={`${LINK} font-semibold text-lg`}>
-              What tree removal costs when insurance does not pay
-            </Link>
-          </div>
         </div>
       </section>
     </>
@@ -192,6 +216,12 @@ export default function InsuranceTreeRemovalNC() {
           text: `We photograph the damage before we touch it, tarp the opening as part of the emergency call, and itemize the invoice so each line maps to something an adjuster can approve. We bill your insurance directly and work with your adjuster, doing everything we can so your cost stays at your normal deductible.\n\nWhat we will not do is promise an outcome. Whether a claim is paid is the carrier's decision, and a tree company promising otherwise is promising something it does not control. We have worked these claims in ${BUSINESS.county} since ${YEAR_FOUNDED_LOCAL}.`,
         },
       ]}
+      /* D05-12: key links in the first third. Index 0 = house/garage section,
+         1 = hits-nothing section. */
+      sectionLinks={{
+        0: { href: '/emergency-tree-service-jacksonville-nc', label: '24/7 emergency tree removal in Jacksonville, NC' },
+        1: { href: '/tree-removal-cost-north-carolina', label: 'What tree removal costs when insurance does not pay' },
+      }}
       caseStudy={<InsuranceAnswer />}
       faqs={[
         {

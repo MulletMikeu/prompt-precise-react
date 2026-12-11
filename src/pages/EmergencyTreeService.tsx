@@ -3,7 +3,6 @@ import CommunityCaution from "../components/CommunityCaution";
 import ServicePage from './ServicePage';
 import { BUSINESS, PRICING, SOURCES } from '@/data/siteData';
 import StormInsuranceLead from '@/components/sections/StormInsuranceLead';
-import SampleEmergencyInvoice from '@/components/sections/SampleEmergencyInvoice';
 import EmergencyJobGallery from '@/components/sections/EmergencyJobGallery';
 import sitePrep from '@/assets/tree-removal-site-prep-jacksonville-nc-property-clearing.webp';
 import sitePrep480 from '@/assets/tree-removal-site-prep-jacksonville-nc-property-clearing-480.webp';
@@ -223,7 +222,8 @@ A storm-damaged tree that is NOT on a structure is ordinary removal work and pri
                 {SOURCES.ncdoiHomeowners.label}
               </a>
               ). Named-storm deductibles, lightning, what the $500 does and does not cover, and what
-              to do before the adjuster arrives are all on one page:{' '}
+              to do before the adjuster arrives are all on one page, with two of our real
+              itemized storm invoices:{' '}
               <Link
                 to="/does-insurance-cover-tree-removal-nc"
                 className="text-red-500 hover:text-red-400 underline underline-offset-2 transition-colors font-semibold"
@@ -236,7 +236,6 @@ A storm-damaged tree that is NOT on a structure is ordinary removal work and pri
         </section>
 
         <EmergencyJobGallery />
-        <SampleEmergencyInvoice />
         </>
       }
       gallery={{
